@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紙扎大廈訂購網站</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:#f4f4f4;color:#222;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none;pointer-events:none}button{cursor:pointer;font-family:inherit}.wrap{max-width:480px;margin:auto;background:#fff;min-height:100vh;padding-bottom:72px}@media(min-width:768px){.wrap{max-width:1152px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.bar{display:none!important}.deskbuy{display:flex!important}}
+.top{position:sticky;top:0;z-index:9;background:#fff;padding:10px;display:flex;gap:14px;align-items:center;border-bottom:1px solid #eee}.top b{color:#ff5000}.search{margin-left:auto;background:#f4f4f4;border-radius:18px;padding:7px 12px;color:#888}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}.slide{min-width:100%;scroll-snap-align:start}.slide img,.slide video{width:100%;display:block;aspect-ratio:4/5;object-fit:contain;background:#fff}.slide:first-child img{aspect-ratio:1080/963;object-fit:cover}.thumbs{display:flex;gap:6px;padding:8px;overflow:auto}.thumbs img{width:54px;height:64px;object-fit:cover;border-radius:6px;pointer-events:auto;cursor:pointer}.count{text-align:right;padding:2px 12px;color:#888;font-size:13px}
+.price{padding:12px;background:linear-gradient(90deg,#fff1e8,#fff)}.price b{font-size:36px;color:#ff5000}.tag{background:#ffe8dc;color:#ff5000;border-radius:4px;padding:2px 6px;font-size:12px;font-weight:700}.coupon{background:#fff0f3;color:#e91e63;margin:8px 12px;padding:10px;border-radius:8px;display:flex;justify-content:space-between}h1{font-size:18px;line-height:1.45;margin:12px}.sub{margin:6px 12px;color:#666;font-size:13px}.sec{padding:14px 12px;border-top:8px solid #f4f4f4}.sec h2{font-size:16px;margin:0 0 10px}
+.vars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.var{border:2px solid #eee;border-radius:10px;padding:8px;background:#fff;text-align:left}.var.on{border-color:#ff5000;background:#fff3ec}.var img{width:100%;aspect-ratio:4/5;object-fit:contain}.var b{color:#ff5000}.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.qty button{width:32px;height:32px;border:1px solid #ddd;background:#fff}
+.review{border-top:1px solid #eee;padding:10px 0}.stars{color:#ff9500}.detail{width:100%;display:block}.spec div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;background:#fff;border-top:1px solid #eee;z-index:10}.bar button{border:0;padding:12px 4px;font-size:13px}.icon{flex:1;background:#fff}.cartb{flex:2;background:linear-gradient(90deg,#ffb000,#ff8a00);color:#fff;font-weight:700;border-radius:22px 0 0 22px;margin:8px 0 8px 6px}.buyb{flex:2;background:linear-gradient(90deg,#ff6a00,#ff2d55);color:#fff;font-weight:700;border-radius:0 22px 22px 0;margin:8px 6px 8px 0}.deskbuy{display:none;gap:10px}.deskbuy button{flex:1;padding:14px;border:0;border-radius:24px;color:#fff;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}.sheet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;padding:18px}@media(min-width:768px){.sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:16px}}.sheet input,.sheet textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:8px;font-size:16px}.go{width:100%;background:#ff5000;color:#fff;border:0;padding:14px;border-radius:24px;font-size:17px;font-weight:700}.close{float:right;border:0;background:none;font-size:22px}.chatmsg{background:#f4f4f4;border-radius:12px;padding:10px;margin:8px 0}.quick button{margin:3px;border:1px solid #ffd0b8;background:#fff7f2;border-radius:16px;padding:7px 10px}.ok{text-align:center}.steps{display:flex;justify-content:space-between;color:#ff5000;font-weight:700;margin:18px 0}.qr{width:180px;height:180px;margin:16px auto;background:repeating-conic-gradient(#111 0 10%,#fff 10% 20%);display:grid;place-items:center}.qr span{background:#fff;padding:8px}.toast{display:none;position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;padding:12px 18px;border-radius:10px;z-index:50}#light img{width:100%}</style></head>
+<body><div class="wrap"><div class="top"><span>‹</span><b>商品</b><span>評價</span><span>詳情</span><span class="search" onclick="openM('searchm')">🔍 殯儀咖啡</span><span onclick="openM('cartm')">🛒<sup id="badge"></sup></span></div>
+<div class="grid"><div><div class="carousel" id="car"></div><div class="count" id="count">1 / 8</div><div class="thumbs" id="thumbs"></div></div>
+<div><div class="price"><span class="tag">限時特惠</span> <span class="tag">狂歡價</span><br>¥<b id="price">9.9</b> <s id="old">¥199</s> <span>已售 2.3萬+</span></div>
+<div class="coupon"><span>店鋪券 立減 ¥5 · 無門檻 · 藍色主打 ¥9.9</span><button id="coupon" onclick="claim()">領取</button></div>
+<h1>紙扎殯儀咖啡大廈 藍招牌原版 轉角廣告牌款 蓮花頂 燒畀先人 豪華版</h1>
+<p class="sub">限時特惠 · 狂歡價 · 免運費 · 代燒服務 · 一日發貨 · 紙扎材質 · 手工製作 · 支持定制 · 旺角發貨</p>
+<p class="sub">配送：代燒服務 · 幫你燒埋／旺角發貨 · 一日發貨 · 免運費</p>
+<p class="sub" onclick="openM('servicem')">服務：代燒服務 · 免運費 · 退貨包運費 · 極速退款 ›</p>
+<div class="sec"><h2>款式</h2><div class="vars" id="vars"></div>
+<div class="row"><span>數量（庫存充足）</span><span class="qty"><button onclick="q(-1)">−</button> <b id="qty">1</b> <button onclick="q(1)">+</button></span></div>
+<p class="sub" id="selected"></p><div class="deskbuy"><button style="background:#ffb000" onclick="addCart()">加入購物車</button><button style="background:#ff5000" onclick="checkout()">立即購買</button></div></div>
+<div class="sec"><div class="row"><div><b>旺角紙扎 旗艦店</b><br><small>粉絲數 12.6萬 · 好評率 98%</small></div><button onclick="openM('shopm')">進店逛逛</button></div></div>
+</div></div>
+<div class="sec"><h2>用家心得</h2>
+<div class="review"><div class="stars">★★★★★</div><b>陳伯</b> <small>3日前 · 原本藍色版</small><p>飲咗一日就冇得飲</p></div>
+<div class="review"><div class="stars">★★★★★</div><b>李婆婆</b> <small>1星期前 · 紅色送吊雞車版</small><p>啲咖啡都唔好飲</p></div>
+<div class="review"><div class="stars">★★★★★</div><b>王公公</b> <small>2星期前 · 原本藍色版</small><p>我買唔到Joey演唱會飛</p></div></div>
+<div class="sec spec"><h2>商品詳情</h2>
+<div><span>材質</span><b>紙扎·竹篾</b></div><div><span>尺寸</span><b>高60cm·寬80cm</b></div><div><span>頂部</span><b>紙摺蓮花</b></div><div><span>招牌</span><b>藍版有字（主打）/紅版封紅</b></div><div><span>地舖</span><b>藍色波點·竹棚</b></div><div><span>贈品</span><b>紅色選項附送吊雞車</b></div><div><span>用途</span><b>清明重陽·燒畀先人</b></div><div><span>發貨</span><b>旺角·包郵</b></div>
+<div id="details"></div></div></div>
+<div class="bar"><button class="icon" onclick="openM('shopm')">店鋪</button><button class="icon" onclick="openM('servicem2')">客服</button><button class="icon" id="fav" onclick="fav()">收藏</button><button class="cartb" onclick="addCart()">加入購物車</button><button class="buyb" onclick="checkout()">立即購買</button></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="light"><div class="sheet"><button class="close" onclick="closeM('light')">×</button><p id="lightt"></p><img id="lightimg" onclick="nextLight()"></div></div>
+<div class="modal" id="searchm"><div class="sheet"><button class="close" onclick="closeM('searchm')">×</button><h2>搜尋</h2><input id="searchin" placeholder="搜尋" oninput="search()"><div id="searchres"></div></div></div>
+<div class="modal" id="servicem"><div class="sheet"><button class="close" onclick="closeM('servicem')">×</button><h2>服務保證</h2><p>正品保障</p><p>退貨包運費</p><p>極速退款</p><p>代燒服務</p><p>免運費</p></div></div>
+<div class="modal" id="shopm"><div class="sheet"><button class="close" onclick="closeM('shopm')">×</button><h2>旺角紙扎 旗艦店</h2><p>粉絲數 12.6萬 · 好評率 98% · 旺角發貨</p><p>原本藍色版 ¥9.9 <button onclick="setVar('blue');addCart()">加入購物車</button></p><p>紅色送吊雞車版 ¥199 <button onclick="setVar('red');addCart()">加入購物車</button></p><button class="go" onclick="closeM('shopm');openM('servicem2')">聯絡客服</button></div></div>
+<div class="modal" id="cartm"><div class="sheet"><button class="close" onclick="closeM('cartm')">×</button><h2>購物車</h2><div id="cartbody"></div></div></div>
+<div class="modal" id="checkoutm"><div class="sheet"><button class="close" onclick="closeM('checkoutm')">×</button><h2>確認訂單</h2><p id="orderline"></p>
+<label>先人姓名<input id="ancestor"></label><label>地府地址<input id="addr"></label><label>備註<textarea id="note" placeholder="有咩想同先人講"></textarea></label>
+<div class="row"><span id="burnlabel">代燒服務 · 幫你燒埋</span><input type="checkbox" id="burnsvc" checked style="width:auto" onchange="burnToggle()"></div>
+<div class="row"><span>運費</span><b>免運費 ¥0</b></div><div class="row"><span>店鋪券</span><b id="couponrow">領券減 ¥5</b></div>
+<label>輸入金額購買<input id="amount" type="number" step="0.1"></label>
+<h3>付款方式</h3><div id="payways"></div><p>合計：<b id="checkouttotal"></b></p><button class="go" onclick="cashier()">提交訂單</button></div></div>
+<div class="modal" id="cashierm"><div class="sheet"><h2>收銀台</h2><p id="cashinfo"></p><div id="qrbox"></div><button class="go" id="paybtn" onclick="pay()">立即付款</button></div></div>
+<div class="modal" id="successm"><div class="sheet"><div class="ok"><div style="font-size:52px;color:#00b578">✓</div><h2 id="succTitle">付款成功</h2><p>先人有大廈住喇，仲有咖啡飲。</p><p id="succ"></p><div class="steps" id="steps"><span>提交訂單</span><span>→</span><span>一日發貨</span><span>→</span><span>先人已收件</span></div><button class="go" onclick="closeM('successm')">返回商品頁</button><button class="go" style="margin-top:8px;background:#ffb000" onclick="toast('再買一間，先人開分店');closeM('successm')">再買一件</button></div></div></div>
+<div class="modal" id="servicem2"><div class="sheet"><button class="close" onclick="closeM('servicem2')">×</button><h2>客服</h2><div id="chat"><div class="chatmsg">親，你好呀，旺角紙扎。主打藍色版 ¥9.9，紅色送吊雞車版係另一個選項 ¥199，想問邊款？</div></div><div class="quick"><button onclick="ask('幾錢？')">幾錢？</button><button onclick="ask('吊雞車點樣？')">吊雞車點樣？</button><button onclick="ask('幾時送到？')">幾時送到？</button><button onclick="ask('點燒？')">點燒？</button></div><input id="chatin" placeholder="輸入訊息"><button class="go" onclick="ask(document.getElementById('chatin').value)">傳送</button></div></div>
+<script src="assets0.js"></script><script src="assets1.js"></script><script src="assets2.js"></script><script src="assets3.js"></script><script src="assets4.js"></script><script src="assets5.js"></script><script src="assets6.js"></script><script src="assets7.js"></script><script src="assets8.js"></script><script src="assets9.js"></script>
+<script>
+const $=id=>document.getElementById(id);let variant='blue',qty=1,coupon=false,cartItems=[],payway='支付寶',chatIdx=0,lightIdx=0;
+const names=['主圖','影片','尺寸規格','工藝細節','產品介紹','買家心得','使用方法','燒畀先人'];
+const keys=['main',null,'size','craft','intro','reviews','usage','burn'];
+$('car').innerHTML=keys.map((k,i)=>k?`<div class="slide"><img src="${A[k]}" onclick="light(${i})"></div>`:`<div class="slide"><video id="vid" src="${VP.join('')}" controls playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video></div>`).join('');
+$('thumbs').innerHTML=keys.map((k,i)=>`<img src="${k?A[k]:A.main}" onclick="goSlide(${i})">`).join('');
+$('details').innerHTML=['size','craft','intro','reviews','usage','burn'].map(k=>`<img class="detail" src="${A[k]}">`).join('');
+$('vars').innerHTML=`<button class="var on" id="vblue" onclick="setVar('blue')"><img src="${A.blue}"><div>原本藍色版 <span class="tag">主打</span></div><small>主打款 · 藍招牌『殯儀咖啡』· 蓮花頂 · 竹棚</small><br><b>¥9.9</b> <s>¥199</s></button><button class="var" id="vred" onclick="setVar('red')"><img src="${A.red}"><div>紅色送吊雞車版 <span class="tag">送吊雞車</span></div><small>購買選項 · 招牌封紅色 · 附送紙扎吊雞車</small><br><b>¥199</b> <s>¥299</s></button>`;
+function price(){return variant=='blue'?9.9:199}function vname(){return variant=='blue'?'原本藍色版':'紅色送吊雞車版'}
+function setVar(v){variant=v;$('price').textContent=price();$('old').textContent=v=='blue'?'¥199':'¥299';$('vblue').classList.toggle('on',v=='blue');$('vred').classList.toggle('on',v=='red');upd()}
+function q(d){qty=Math.min(99,Math.max(1,qty+d));$('qty').textContent=qty;upd()}
+function upd(){$('selected').textContent='已選：'+vname()+' x'+qty+' · 小計 ¥'+(price()*qty).toFixed(1)}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1600)}
+function claim(){coupon=true;$('coupon').textContent='已領';toast('已領店鋪券 ¥5，結算自動扣')}
+let favOn=false;function fav(){favOn=!favOn;toast(favOn?'已收藏，先人嗰邊都睇到':'已取消收藏')}
+function goSlide(i){$('car').scrollTo({left:i*$('car').clientWidth,behavior:'smooth'})}
+$('car').addEventListener('scroll',()=>{let i=Math.round($('car').scrollLeft/$('car').clientWidth);$('count').textContent=(i+1)+' / 8';if(i!=1&&$('vid'))$('vid').pause()});
+function light(i){if(!keys[i])return;lightIdx=i;$('lightimg').src=A[keys[i]];$('lightt').textContent=(i+1)+'/8 · '+names[i];openM('light')}
+function nextLight(){do{lightIdx=(lightIdx+1)%8}while(!keys[lightIdx]);light(lightIdx)}
+function openM(id){$(id).style.display='block';if(id=='cartm')renderCart()}function closeM(id){$(id).style.display='none'}
+function addCart(){cartItems.push({v:variant,q:qty,checked:true});$('badge').textContent=cartItems.length;toast('已加入購物車');renderCart()}
+function renderCart(){if(!cartItems.length){$('cartbody').innerHTML='<p>購物車空空如也</p><p>先人等緊間大廈，唔好等佢等太耐。</p><button class="go" onclick="closeM(\'cartm\')">去逛逛</button>';return}
+let total=cartItems.filter(x=>x.checked).reduce((s,x)=>s+(x.v=='blue'?9.9:199)*x.q,0);if(coupon)total=Math.max(0,total-5);
+$('cartbody').innerHTML='<p>旺角紙扎 · 包郵</p>'+cartItems.map((x,i)=>`<div class="row"><label><input type="checkbox" ${x.checked?'checked':''} onchange="cartItems[${i}].checked=this.checked;renderCart()" style="width:auto"> ${x.v=='blue'?'原本藍色版':'紅色送吊雞車版'} x${x.q}</label><span><button onclick="cartItems[${i}].q=Math.max(1,cartItems[${i}].q-1);renderCart()">−</button><button onclick="cartItems[${i}].q++;renderCart()">+</button><button onclick="cartItems.splice(${i},1);toast('已刪除');renderCart()">刪除</button></span></div>`).join('')+`<p>全選 · 合計 ¥${total.toFixed(1)} ${coupon?'已減¥5券':''}</p><button class="go" onclick="closeM('cartm');checkout()">結算 (${cartItems.filter(x=>x.checked).length})</button>`;$('badge').textContent=cartItems.length}
+function totalNow(){let t=price()*qty;return coupon?Math.max(0,t-5):t}
+function checkout(){$('orderline').textContent=vname()+' x'+qty+' · 配送：代燒服務 · 幫你燒埋';$('couponrow').textContent=coupon?'-¥5':'領券減 ¥5';$('amount').value=totalNow().toFixed(1);$('checkouttotal').textContent='¥'+totalNow().toFixed(1);
+$('payways').innerHTML=['支付寶（推薦使用）','微信支付（掃碼俾錢）','貨到付款（送到先俾）','先人簽收（燒到付款，先人話事）'].map(p=>`<label style="display:block;padding:8px"><input type="radio" name="pay" style="width:auto" ${p.startsWith(payway)?'checked':''} onchange="payway='${p.split('（')[0]}'"> ${p}</label>`).join('');openM('checkoutm')}
+function burnToggle(){$('burnlabel').textContent=$('burnsvc').checked?'代燒服務 · 幫你燒埋':'包郵到家 · 預計3日送達'}
+let orderNo='';function cashier(){let amt=parseFloat($('amount').value);if(!amt||amt<=0){toast('請輸入正確金額');return}closeM('checkoutm');orderNo='WZ'+Math.floor(1000000000+Math.random()*9000000000);
+$('cashinfo').innerHTML='旺角紙扎 · 訂單 '+orderNo+'<br>總額 ¥'+amt+' · '+payway+' · <span id="countdown">14:59</span>';
+$('qrbox').innerHTML=(payway=='支付寶'||payway=='微信支付')?`<div class="qr"><span>請使用${payway}掃碼付款</span></div>`:payway=='貨到付款'?'<p>大廈送到先俾錢</p>':'<p>燒到嗰邊，先人收到先俾。佢唔俾，我哋都冇辦法</p>';
+$('paybtn').textContent=(payway=='貨到付款'||payway=='先人簽收')?'確認下單':'立即付款 ¥'+amt;openM('cashierm');
+let sec=899;let iv=setInterval(()=>{sec--;let el=$('countdown');if(!el||sec<0){clearInterval(iv);return}el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000)}
+function pay(){$('paybtn').textContent='處理中…';setTimeout(()=>{closeM('cashierm');$('succTitle').textContent=(payway=='貨到付款'||payway=='先人簽收')?'下單成功':'付款成功';
+$('succ').innerHTML='訂單編號：'+orderNo+'<br>付款方式：'+payway+'<br>實付金額：¥'+$('amount').value+'<br>先人姓名：'+($('ancestor').value||'—')+'<br>地府地址：'+($('addr').value||'—')+'<br>配送：'+($('burnsvc').checked?'代燒服務 · 幫你燒埋 · 一日發貨 · 免運費':'包郵到家 · 預計3日送達')+'<br>'+vname()+' x'+qty;
+$('steps').style.display=$('burnsvc').checked?'flex':'none';cartItems=[];$('badge').textContent='';openM('successm')},1300)}
+const hot=['原本藍色版 ¥9.9','紅色送吊雞車版 ¥199','紙扎吊雞車','殯儀咖啡','清明重陽祭祖用品'];
+function search(){let v=$('searchin').value;let r=hot.filter(x=>!v||x.includes(v));$('searchres').innerHTML=r.length?r.map(x=>'<p>'+x+'</p>').join(''):'<p>搵唔到『'+v+'』，試吓搜『吊雞車』啦</p>'}search();
+const replies=['親，今日天氣好，記得出去行吓','親，記得飲多啲水','親，你個髮型幾好睇','親，食咗飯未呀','親，食個橙補充維他命','親，早啲瞓啦','親，你把聲好好聽','親，今日星期幾呀','親，出街記得帶遮','親，笑一笑啦','親，心情好啲未','親，飲杯熱茶啦','親，記得搽防曬','親，路邊啲花開咗','親，做吓運動啦','親，隔籬隻貓好得意','親，唔好成日低頭睇電話','親，天上啲雲似棉花糖','親，食多啲生果','親，祝你順順利利'];
+function ask(v){if(!v)return;$('chat').innerHTML+='<div class="chatmsg" style="text-align:right">'+v+'</div>';$('chatin').value='';setTimeout(()=>{$('chat').innerHTML+='<div class="chatmsg">'+replies[chatIdx++%20]+'</div>'},550)}
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());upd();
+</script></body></html>
