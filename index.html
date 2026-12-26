@@ -58,8 +58,6 @@ section[aria-label="商品詳情"] img{display:block!important;width:100%!import
    if(thumbs)reorder(thumbs,el=>el.getAttribute('aria-label')||'');
   }
   document.querySelectorAll('[aria-label^="立體圖"]').forEach(el=>{el.style.touchAction='pan-y';});
-  const hdr=document.querySelector('header.sticky');
-  if(hdr&&!document.getElementById('site-logo')){const logo=document.createElement('div');logo.id='site-logo';logo.textContent='淘';logo.setAttribute('aria-label','殯儀咖啡');logo.style.cssText='flex:0 0 auto;width:36px;height:36px;border-radius:9px;background:#1677ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;line-height:1;margin-right:8px;box-shadow:0 1px 4px rgba(0,0,0,.25)';hdr.prepend(logo);}
   if(sec){const c=sec.querySelector(':scope > div:first-child');
    if(c&&!c.dataset.oneSlide){c.dataset.oneSlide='1';let start=null,until=0;
     c.addEventListener('touchstart',()=>{start=c.scrollLeft;until=Date.now()+2500;},{passive:true});
