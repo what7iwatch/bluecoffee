@@ -12,7 +12,7 @@ section[aria-label="商品圖片"]>div:first-child>*{flex:0 0 100%!important;min
 section[aria-label="商品圖片"]>div:first-child img,section[aria-label="商品圖片"]>div:first-child video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 section[aria-label="商品詳情"] img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
 </style>
-<script src="./data0.js?v=202612262219"></script><script src="./data1.js?v=202612262219"></script><script src="./data2.js?v=202612262219"></script><script src="./data3.js?v=202612262219"></script><script src="./data4.js?v=202612262219"></script><script src="./data5.js?v=202612262219"></script><script src="./data6.js?v=202612262219"></script><script src="./data7.js?v=202612262219"></script><script src="./data8.js?v=202612262219"></script><script src="./data9.js?v=202612262219"></script><script src="./data10.js?v=202612262219"></script><script src="./data11.js?v=202612262219"></script><script src="./data12.js?v=202612262219"></script><script src="./data13.js?v=202612262219"></script><script src="./data14.js?v=202612262219"></script><script src="./data15.js?v=202612262219"></script><script src="./data16.js?v=202612262219"></script>
+<script src="./data0.js?v=202612262221"></script><script src="./data1.js?v=202612262221"></script><script src="./data2.js?v=202612262221"></script><script src="./data3.js?v=202612262221"></script><script src="./data4.js?v=202612262221"></script><script src="./data5.js?v=202612262221"></script><script src="./data6.js?v=202612262221"></script><script src="./data7.js?v=202612262221"></script><script src="./data8.js?v=202612262221"></script><script src="./data9.js?v=202612262221"></script><script src="./data10.js?v=202612262221"></script><script src="./data11.js?v=202612262221"></script><script src="./data12.js?v=202612262221"></script><script src="./data13.js?v=202612262221"></script><script src="./data14.js?v=202612262221"></script><script src="./data15.js?v=202612262221"></script><script src="./data16.js?v=202612262221"></script>
 <script>
 const MANIFEST=[{"name": "index-bg2719mn.js", "parts": [0]}, {"name": "index-nq1vfq59.css", "parts": [1]}, {"name": "main-promo-syebw1wq.webp", "parts": [2]}, {"name": "model-red-r1zgb867.webp", "parts": [3]}, {"name": "threads-02-video-2sj48vw7.mp4", "parts": [4, 5, 6, 7, 8, 9]}, {"name": "threads-02-video-poster-wnh4mcqw.webp", "parts": [10]}, {"name": "threads-03-size-78xr9wcj.webp", "parts": [11]}, {"name": "threads-04-craft-w2bec5yr.webp", "parts": [12]}, {"name": "threads-05-intro-ytwf5cjm.webp", "parts": [13]}, {"name": "threads-06-reviews-8s4dbbgm.webp", "parts": [14]}, {"name": "threads-07-how-tj7prsvh.webp", "parts": [15]}, {"name": "threads-08-scene-spsg1wyy.webp", "parts": [16]}];
 const CATALOG={"shop": {"name": "旺角紙扎", "followers": "12.6萬", "rating": "98%", "shipsFrom": "旺角"}, "product": {"title": "【殯儀咖啡】紙扎殯儀咖啡大廈 藍招牌原版 轉角廣告牌款 蓮花頂 燒畀先人 豪華版", "soldLabel": "已售 2.3萬+", "tags": ["紙扎材質", "手工製作", "支持定制", "旺角發貨"]}, "variants": [{"id": "blue", "name": "原本藍色版", "desc": "主打款 · 藍招牌「殯儀咖啡」· 蓮花頂 · 竹棚", "price": 9.9, "listPrice": 199, "badge": "主打"}, {"id": "red", "name": "紅色送吊雞車版", "desc": "購買選項 · 招牌封紅色 · 附送紙扎吊雞車", "price": 199, "listPrice": 299, "badge": "送吊雞車"}]};
@@ -56,6 +56,20 @@ section[aria-label="商品詳情"] img{display:block!important;width:100%!import
   const det=document.querySelector('section[aria-label="商品詳情"]');
   if(det){det.querySelectorAll('img').forEach(img=>{const par=img.parentElement;if(par&&par.children.length>1&&[...par.children].every(x=>x.tagName==='IMG'))reorder(par,el=>el.alt||'');});}
  };
+
+ // customer service: always-visible X close
+ const ensureChatX=()=>{
+  const dlg=document.querySelector('[role="dialog"][aria-label*="客服"]');
+  let btn=document.getElementById('chat-close-x');
+  if(!dlg){btn?.remove();return;}
+  if(!btn){
+   btn=document.createElement('button');btn.id='chat-close-x';btn.type='button';btn.textContent='×';btn.setAttribute('aria-label','關閉客服');
+   btn.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:99999;width:46px;height:46px;border:0;border-radius:9999px;background:#ff5000;color:#fff;font-size:32px;line-height:42px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent';
+   btn.onclick=()=>{const d=document.querySelector('[role="dialog"][aria-label*="客服"]');const close=d?.querySelector('button[aria-label^="關閉"]');if(close)close.click();btn.remove();};
+   document.body.appendChild(btn);
+  }
+ };
+ new MutationObserver(ensureChatX).observe(document.documentElement,{childList:true,subtree:true});
  new MutationObserver(()=>fix()).observe(document.documentElement,{childList:true,subtree:true});
  await import(URL.createObjectURL(new Blob([js],{type:'text/javascript'})));
  fix(); setTimeout(fix,500); setTimeout(fix,1500);
